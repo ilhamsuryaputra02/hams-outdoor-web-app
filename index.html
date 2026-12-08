@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Hams Outdoor</title>
+
+  <?!= include('style'); ?>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="container navbar">
+
+      <a href="#beranda" class="logo">
+
+        <span class="logo-icon">🏕️</span>
+
+        <span>HAMS OUTDOOR</span>
+
+      </a>
+
+      <nav aria-label="Navigasi utama">
+
+        <a href="#beranda">Beranda</a>
+
+        <a href="#formulir">Formulir Sewa</a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+
+      <div class="container hero-content">
+
+        <span class="hero-label">
+          OUTDOOR EQUIPMENT RENTAL
+        </span>
+
+        <h1>
+          Jelajahi Alam,<br>
+          Kami Siapkan Perlengkapannya!
+        </h1>
+
+        <p>
+          Nikmati petualangan alam bebas dengan perlengkapan
+          outdoor berkualitas dari Hams Outdoor.
+          Mudah, praktis, dan terpercaya.
+        </p>
+
+        <a href="#formulir" class="btn-primary">
+          Mulai Sewa Sekarang
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- FORMULIR -->
+    <section class="form-section" id="formulir">
+
+      <div class="container form-container">
+
+        <div class="form-heading">
+
+          <span class="section-label">
+            RENTAL FORM
+          </span>
+
+          <h2>Formulir Permintaan Sewa</h2>
+
+          <p>
+            Silakan lengkapi informasi berikut untuk
+            mengajukan permintaan penyewaan barang.
+          </p>
+
+        </div>
+
+
+        <!-- PESAN STATUS -->
+        <div id="pesanStatus"
+             class="status-message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+
+        <form id="formSewa">
+
+          <!-- INFORMASI PENYEWA -->
+          <div class="form-group-heading">
+
+            <h3>Informasi Penyewa</h3>
+
+            <p>Masukkan data diri dengan benar.</p>
+
+          </div>
+
+
+          <!-- NAMA -->
+          <div class="form-group">
+
+            <label for="nama">
+              Nama Lengkap <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap"
+              minlength="3"
+              maxlength="100"
+              autocomplete="name"
+              required
+            >
+
+          </div>
+
+
+          <!-- WHATSAPP -->
+          <div class="form-group">
+
+            <label for="telepon">
+              Nomor WhatsApp <span>*</span>
+            </label>
+
+            <input
+              type="tel"
+              id="telepon"
+              name="telepon"
+              placeholder="Contoh: 081234567890"
+              pattern="[0-9]{10,13}"
+              minlength="10"
+              maxlength="13"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+            >
+
+            <small>
+              Masukkan 10-13 digit angka tanpa spasi.
+            </small>
+
+          </div>
+
+
+          <!-- DETAIL PENYEWAAN -->
+          <div class="form-group-heading detail-heading">
+
+            <h3>Detail Penyewaan</h3>
+
+            <p>
+              Pilih barang dan tentukan waktu penyewaan.
+            </p>
+
+          </div>
+
+
+          <!-- PILIH BARANG -->
+          <div class="form-group">
+
+            <label for="barang">
+              Pilih Barang Outdoor <span>*</span>
+            </label>
+
+            <select
+              id="barang"
+              name="barang"
+              required
+            >
+
+              <option value="">
+                -- Pilih Barang --
+              </option>
+
+              <option value="Tenda">Tenda</option>
+
+              <option value="Carrier">Carrier</option>
+
+              <option value="Sleeping Bag">
+                Sleeping Bag
+              </option>
+
+              <option value="Kompor Portable">
+                Kompor Portable
+              </option>
+
+              <option value="Matras Outdoor">
+                Matras Outdoor
+              </option>
+
+              <option value="Senter">Senter</option>
+
+              <option value="Cangkir Kopi">
+                Cangkir Kopi
+              </option>
+
+              <option value="Tracking Pole">
+                Tracking Pole
+              </option>
+
+              <option value="Sepatu Hiking">
+                Sepatu Hiking
+              </option>
+
+              <option value="Headlamp">Headlamp</option>
+
+              <option value="Flysheet">Flysheet</option>
+
+              <option value="Nesting">Nesting</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- JUMLAH -->
+          <div class="form-group">
+
+            <label for="jumlah">
+              Jumlah Barang <span>*</span>
+            </label>
+
+            <input
+              type="number"
+              id="jumlah"
+              name="jumlah"
+              placeholder="Masukkan jumlah barang"
+              min="1"
+              max="50"
+              step="1"
+              required
+            >
+
+            <small>
+              Jumlah penyewaan minimal 1 dan maksimal 50.
+            </small>
+
+          </div>
+
+
+          <!-- TANGGAL -->
+          <div class="date-grid">
+
+            <div class="form-group">
+
+              <label for="mulai">
+                Tanggal Mulai Sewa <span>*</span>
+              </label>
+
+              <input
+                type="date"
+                id="mulai"
+                name="mulai"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="selesai">
+                Tanggal Selesai Sewa <span>*</span>
+              </label>
+
+              <input
+                type="date"
+                id="selesai"
+                name="selesai"
+                required
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- INFORMASI -->
+          <div class="info-box">
+
+            <strong>Informasi Penyewaan</strong>
+
+            <p>
+              Formulir ini merupakan permintaan penyewaan.
+              Admin Hams Outdoor akan menghubungi Anda
+              melalui WhatsApp untuk konfirmasi ketersediaan
+              barang dan detail penyewaan.
+            </p>
+
+          </div>
+
+
+          <!-- TOMBOL KIRIM -->
+          <button
+            type="submit"
+            class="btn-submit"
+            id="tombolKirim"
+          >
+            Kirim Permintaan Penyewaan
+          </button>
+
+          <p class="required-note">
+            * Wajib diisi
+          </p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <h2>HAMS OUTDOOR</h2>
+
+      <p>
+        Temukan petualanganmu bersama kami.
+      </p>
+
+      <small>
+        © 2026 Hams Outdoor. All Rights Reserved.
+      </small>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    const form = document.getElementById("formSewa");
+
+    const tanggalMulai =
+      document.getElementById("mulai");
+
+    const tanggalSelesai =
+      document.getElementById("selesai");
+
+    const tombolKirim =
+      document.getElementById("tombolKirim");
+
+    const pesanStatus =
+      document.getElementById("pesanStatus");
+
+
+    // Mengambil tanggal hari ini
+    function tanggalHariIni() {
+
+      const sekarang = new Date();
+
+      const tahun = sekarang.getFullYear();
+
+      const bulan = String(
+        sekarang.getMonth() + 1
+      ).padStart(2, "0");
+
+      const hari = String(
+        sekarang.getDate()
+      ).padStart(2, "0");
+
+      return `${tahun}-${bulan}-${hari}`;
+
+    }
+
+
+    // Mengatur batas tanggal
+    function aturTanggal() {
+
+      const hariIni = tanggalHariIni();
+
+      tanggalMulai.min = hariIni;
+
+      tanggalSelesai.min =
+        tanggalMulai.value || hariIni;
+
+    }
+
+
+    // Ketika tanggal mulai berubah
+    tanggalMulai.addEventListener("change", function() {
+
+      tanggalSelesai.min =
+        tanggalMulai.value || tanggalHariIni();
+
+      if (
+        tanggalSelesai.value &&
+        tanggalSelesai.value < tanggalMulai.value
+      ) {
+
+        tanggalSelesai.value = "";
+
+      }
+
+    });
+
+
+    aturTanggal();
+
+
+    // Menampilkan pesan
+    function tampilkanPesan(pesan, tipe) {
+
+      pesanStatus.textContent = pesan;
+
+      pesanStatus.className =
+        "status-message " + tipe;
+
+      pesanStatus.hidden = false;
+
+      pesanStatus.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+
+    // Mengirim formulir
+    form.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      pesanStatus.hidden = true;
+
+
+      // Validasi tanggal
+      if (
+        tanggalSelesai.value < tanggalMulai.value
+      ) {
+
+        tampilkanPesan(
+          "Tanggal selesai harus sama atau setelah tanggal mulai.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      // Mengambil data formulir
+      const data = {
+
+        nama: document.getElementById("nama").value,
+
+        telepon: document.getElementById("telepon").value,
+
+        barang: document.getElementById("barang").value,
+
+        jumlah: document.getElementById("jumlah").value,
+
+        mulai: tanggalMulai.value,
+
+        selesai: tanggalSelesai.value
+
+      };
+
+
+      // Mengunci tombol saat pengiriman
+      tombolKirim.disabled = true;
+
+      tombolKirim.textContent =
+        "Mengirim Permintaan...";
+
+
+      // Mengirim data ke Code.gs
+      google.script.run
+
+        .withSuccessHandler(function(response) {
+
+          tombolKirim.disabled = false;
+
+          tombolKirim.textContent =
+            "Kirim Permintaan Penyewaan";
+
+
+          if (response.success) {
+
+            tampilkanPesan(
+              response.message +
+              " Admin akan menghubungi Anda melalui WhatsApp.",
+              "success"
+            );
+
+            // Mengosongkan formulir
+            form.reset();
+
+            aturTanggal();
+
+          } else {
+
+            tampilkanPesan(
+              response.message,
+              "error"
+            );
+
+          }
+
+        })
+
+
+        .withFailureHandler(function(error) {
+
+          tombolKirim.disabled = false;
+
+          tombolKirim.textContent =
+            "Kirim Permintaan Penyewaan";
+
+          tampilkanPesan(
+            "Terjadi kesalahan koneksi. Silakan coba kembali.",
+            "error"
+          );
+
+        })
+
+
+        .simpanPesanan(data);
+
+    });
+
+  </script>
+
+</body>
+</html>
